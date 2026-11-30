@@ -35,12 +35,12 @@ if __name__ == "__main__":
     index = pc.Index(index_name)
     embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
     vector_store = PineconeVectorStore(index=index, embedding=embeddings)
-    
+
     print("+++++++++  PineconeVectorStore is ready to use.+++++++++++++++++++++++++")
 
     # 5. Load the document
     # Using a raw string (r"...") or forward slashes (/) to fix Windows path issues
-    file_path = r"C:/Users/hilal/projects/udemy-courses/langchain-course/5_ingestion_embedding_victors/5_medium_blog_text_1.txt"
+    file_path = r"C:/Users/hilal/projects/udemy-courses/langchain-course/5_rag/5_ingestion_embedding_victors/5_medium_blog_text_1.txt"
     print(f"Loading document from: {file_path}")
     loader = TextLoader(file_path, encoding="UTF-8")
     docs = loader.load()
@@ -49,16 +49,15 @@ if __name__ == "__main__":
     # This is necessary because embedding models have token limits.
     print("Splitting document into chunks...")
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=1000,# 1000 characters 
-        chunk_overlap=0
+        chunk_size=1000, chunk_overlap=0  # 1000 characters
     )
     splits = text_splitter.split_documents(docs)
     print(f"Split the document into {len(splits)} chunks.")
 
     # 7. Add the chunks to Pinecone
-    # The vector_store will automatically call the OpenAI embeddings API 
+    # The vector_store will automatically call the OpenAI embeddings API
     # for each chunk and save the vectors to Pinecone.
     print("Adding documents to Pinecone (this may take a moment)...")
     vector_store.add_documents(documents=splits)
-    
+
     print("✅ Documents successfully ingested into Pinecone!")

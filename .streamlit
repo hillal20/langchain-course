@@ -1,0 +1,6 @@
+[server]
+# Force Streamlit to use watchdog (default is "auto")
+fileWatcherType = "watchdog"
+
+# Automatically rerun the script when a file is saved
+runOnSave = true
